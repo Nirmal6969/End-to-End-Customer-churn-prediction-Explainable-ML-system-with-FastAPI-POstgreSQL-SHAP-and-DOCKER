@@ -21,23 +21,23 @@ print(f"Project root: {BASE_DIR}")
 print(f"Model directory: {MODEL_DIR}")
 
 # Get processed data
-print("\n📊 Loading and preprocessing data...")
+print("\n Loading and preprocessing data...")
 X_train, X_test, y_train, y_test = preprocess_data()
 
 # Check for NaN values
-print(f"\n🔍 Checking for NaN values...")
+print(f"\n Checking for NaN values...")
 print(f"   X_train NaN count: {np.isnan(X_train).sum()}")
 print(f"   X_test NaN count: {np.isnan(X_test).sum()}")
 print(f"   y_train NaN count: {pd.Series(y_train).isna().sum()}")
 print(f"   y_test NaN count: {pd.Series(y_test).isna().sum()}")
 
 if np.isnan(X_train).sum() > 0:
-    print("❌ ERROR: NaN values found! Filling with 0...")
+    print(" ERROR: NaN values found! Filling with 0...")
     X_train = np.nan_to_num(X_train)
     X_test = np.nan_to_num(X_test)
 
 # Train model
-print("\n🤖 Training model...")
+print("\n Training model...")
 model = LogisticRegression(
     max_iter=1000, 
     class_weight="balanced",
@@ -48,7 +48,7 @@ model.fit(X_train, y_train)
 # Save model
 model_path = MODEL_DIR / "churn_model.pkl"
 joblib.dump(model, model_path)
-print(f"✅ Model saved successfully to {model_path}")
+print(f" Model saved successfully to {model_path}")
 
 # Save the model with preprocessing pipeline for easy prediction
 full_pipeline = {
@@ -56,7 +56,7 @@ full_pipeline = {
     'model': model
 }
 joblib.dump(full_pipeline, MODEL_DIR / "full_pipeline.pkl")
-print(f"✅ Full pipeline saved to {MODEL_DIR / 'full_pipeline.pkl'}")
+print(f" Full pipeline saved to {MODEL_DIR / 'full_pipeline.pkl'}")
 
 # Evaluate
 y_pred = model.predict(X_test)

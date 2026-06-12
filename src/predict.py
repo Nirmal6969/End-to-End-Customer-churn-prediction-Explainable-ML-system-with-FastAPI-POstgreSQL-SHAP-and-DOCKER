@@ -14,7 +14,7 @@ def predict_new_customer(customer_data):
     # Load full pipeline
     pipeline_path = MODEL_DIR / "full_pipeline.pkl"
     if not pipeline_path.exists():
-        print(f"❌ Pipeline not found at {pipeline_path}")
+        print(f" Pipeline not found at {pipeline_path}")
         print("Please run train.py first.")
         return None
     
@@ -25,7 +25,7 @@ def predict_new_customer(customer_data):
     # Convert to DataFrame
     df = pd.DataFrame([customer_data])
     
-    print("\n📝 Original customer data:")
+    print("\n Original customer data:")
     print(df[['gender', 'Partner', 'tenure', 'MonthlyCharges']].to_string())
     
     # Apply same mappings as in training
@@ -88,8 +88,8 @@ if __name__ == "__main__":
         print(f"Risk Level: {result['risk_level']}")
         
         if result['churn_prediction'] == 'Yes':
-            print("\n⚠️  RECOMMENDATION: Customer at risk of churning!")
+            print("\n  RECOMMENDATION: Customer at risk of churning!")
             print("   Consider offering retention discounts.")
         else:
-            print("\n✅ RECOMMENDATION: Customer likely to stay.")
+            print("\n RECOMMENDATION: Customer likely to stay.")
         print("="*50)
